@@ -11,7 +11,13 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 <style>
 :root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#dcdcd4;--accent:#1f5fbf;--formula:#eef4ff;--ok:#e8f5e9;--okline:#2e7d32}
 @media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#ececea;--muted:#a0a09a;--card:#1f1f22;--line:#34343a;--accent:#7fb0ff;--formula:#1d2a40;--ok:#1b2e1e;--okline:#66bb6a}}
+:root[data-theme="light"]{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#fff;--line:#dcdcd4;--accent:#1f5fbf;--formula:#eef4ff;--ok:#e8f5e9;--okline:#2e7d32}
+:root[data-theme="dark"]{--bg:#161618;--fg:#ececea;--muted:#a0a09a;--card:#1f1f22;--line:#34343a;--accent:#7fb0ff;--formula:#1d2a40;--ok:#1b2e1e;--okline:#66bb6a}
 *{box-sizing:border-box}
+h2.grupo{font-size:1.4rem;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+nav h4{margin:14px 0 2px;font-size:.95rem}
+nav ol{columns:1!important}
+#tema{position:fixed;top:12px;right:12px;z-index:9;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
 h1{font-size:1.7rem;margin:.2em 0}
@@ -35,29 +41,121 @@ th{background:var(--formula)}
 </style>
 </head>
 <body>
+<button id="tema" type="button" aria-label="Alternar tema claro/escuro">🌓 Tema</button>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('tema');
+  try{var t=localStorage.getItem('tema');if(t)r.setAttribute('data-theme',t);}catch(e){}
+  b.addEventListener('click',function(){
+    var atual=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var novo=atual==='dark'?'light':'dark';
+    r.setAttribute('data-theme',novo);
+    try{localStorage.setItem('tema',novo);}catch(e){}
+  });
+})();
+</script>
 <main>
 <h1>CE330 – Fundamentos Matemáticos para Probabilidade</h1>
 <div class="sub">Questões resolvidas da prova do ano anterior (base de estudo para a prova de 27/11) · cada questão traz a explicação e como aplicar a fórmula correspondente.</div>
 
 <nav>
-<strong>Índice</strong>
-<ol>
-<li><a href="#q1">Duas pessoas em 10 cadeiras</a></li>
+<strong>Índice</strong> <span class="note">(por tipo, do mais fácil ao mais difícil)</span>
+<h4>Produto cartesiano</h4><p class="note">Sem questões nesta prova.</p>
+<h4>Produtório, somatório, log e exponencial</h4>
+<ol start="1">
+<li><a href="#q1">Simplificação de \(\prod e^{\ln k}\)</a></li>
+</ol>
+<h4>Análise combinatória</h4>
+<ol start="2">
 <li><a href="#q2">Escolher 5 questões entre 7</a></li>
-<li><a href="#q3">Restaurante: salada ou carne</a></li>
-<li><a href="#q4">Independência de A e B<sup>C</sup></a></li>
-<li><a href="#q5">Exclusão mútua e independência</a></li>
-<li><a href="#q6">E(X) do modelo geométrico</a></li>
-<li><a href="#q7">Triângulos com 12 pontos</a></li>
-<li><a href="#q8">Meias na gaveta</a></li>
-<li><a href="#q9">Produtório de e<sup>ln k</sup></a></li>
-<li><a href="#q10">A pmf de Poisson soma 1</a></li>
+<li><a href="#q3">Meias na gaveta</a></li>
+<li><a href="#q4">Triângulos com 12 pontos</a></li>
+<li><a href="#q5">Duas pessoas em 10 cadeiras</a></li>
+</ol>
+<h4>Probabilidade de eventos</h4>
+<ol start="6">
+<li><a href="#q6">Exclusão mútua e independência</a></li>
+<li><a href="#q7">Restaurante: salada ou carne</a></li>
+</ol>
+<h4>Demonstrações: f(x), E(X), Var(X)</h4>
+<ol start="8">
+<li><a href="#q8">A pmf de Poisson soma 1</a></li>
+<li><a href="#q9">Independência de A e B<sup>C</sup></a></li>
+<li><a href="#q10">E(X) do modelo geométrico</a></li>
 </ol>
 </nav>
 
-<!-- ============ Q1 ============ -->
+<h2 class="grupo">Produtório, somatório, log e exponencial</h2>
 <article id="q1">
-<h2>Questão 1 – Duas pessoas em 10 cadeiras</h2>
+<h2>Questão 1 – Simplificação de \(\prod e^{\ln k}\)</h2>
+<span class="tag">Produtório · Logaritmo · Exponencial</span>
+<div class="enun">Simplifique \(\displaystyle\prod_{k=1}^{n}e^{\ln(k)}\) em função de \(n\).</div>
+
+<h3>Passo 1 – Simplificar cada fator</h3>
+<p>\(\ln\) é o logaritmo na base \(e\). Aplica-se a propriedade \(a^{\log_a b}=b\) com \(a=e\), \(b=k\):</p>
+<div class="formula">\[ e^{\ln(k)}=e^{\log_e(k)}=k \]</div>
+<h3>Passo 2 – Reescrever o produtório</h3>
+\[ \prod_{k=1}^{n}e^{\ln(k)}=\prod_{k=1}^{n}k=1\cdot2\cdot3\cdots n \]
+<h3>Passo 3 – Identificar o fatorial</h3>
+<div class="formula">\[ n!=\prod_{k=1}^{n}k \]</div>
+<div class="resp">\(\displaystyle\prod_{k=1}^{n}e^{\ln(k)}=n!\)</div>
+
+<h3>Verificação por outro caminho</h3>
+<p>O produto de exponenciais vira exponencial da soma dos expoentes, e a soma de logs é o log do produto:</p>
+\[ \prod_{k=1}^{n}e^{\ln k}=e^{\sum_{k=1}^{n}\ln k}=e^{\ln(1\cdot2\cdots n)}=e^{\ln(n!)}=n! \]
+<p class="note">Ideia-chave: o log transforma produtório em somatório (central em verossimilhança).</p>
+</article>
+
+<h2 class="grupo">Análise combinatória</h2>
+<article id="q2">
+<h2>Questão 2 – Escolher 5 questões entre 7</h2>
+<span class="tag">Análise combinatória</span>
+<div class="enun">Uma prova tem 7 questões e o aluno deve resolver apenas 5. De quantas formas ele pode escolher essas 5 questões?</div>
+
+<p><strong>Ideia central:</strong> a ordem de escolha não importa; só quais questões ficam no conjunto. Isso é <strong>combinação</strong>.</p>
+<h3>Fórmula</h3>
+<div class="formula">\[ C(n,k)=\frac{n!}{k!\,(n-k)!} \]</div>
+<p>Aqui \(n=7\) (questões na prova) e \(k=5\) (a resolver).</p>
+<h3>Aplicação</h3>
+\[ C(7,5)=\frac{7!}{5!\,2!}=\frac{7\cdot 6\cdot 5!}{5!\cdot 2!}=\frac{7\cdot 6}{2\cdot 1}=\frac{42}{2}=21 \]
+<h3>Propriedade útil (Stiefel/simetria)</h3>
+<div class="formula">\[ C(n,k)=C(n,n-k) \]</div>
+<p>Escolher 5 para resolver é o mesmo que escolher 2 para deixar de fora: \(C(7,5)=C(7,2)=\dfrac{7\cdot6}{2}=21\).</p>
+<div class="resp">Resposta: 21 formas.</div>
+</article>
+
+<article id="q3">
+<h2>Questão 3 – Meias na gaveta</h2>
+<span class="tag">Princípio da casa dos pombos</span>
+<div class="enun">Em uma gaveta há seis pares de meias pretas e seis pares de meias brancas. Quantas meias é preciso retirar para que, com certeza, se consiga um par de meias da mesma cor? O ChatGPT respondeu “4 meias”. Está correto?</div>
+
+<p><strong>A resposta do ChatGPT (4) está errada. A correta é 3.</strong></p>
+<p><strong>Situação:</strong> 12 meias pretas e 12 brancas; só existem <em>duas cores</em>.</p>
+<ul>
+<li><strong>2 meias não bastam:</strong> no pior caso, uma preta e uma branca, sem par de mesma cor.</li>
+<li><strong>3 meias bastam:</strong> são 3 “pombos” (meias) para 2 “casas” (cores); alguma cor aparece pelo menos 2 vezes.</li>
+</ul>
+<div class="formula"><strong>Princípio da casa dos pombos:</strong> com \(n+1\) objetos em \(n\) casas, alguma casa tem pelo menos 2 objetos. Aqui \(n=2\) cores ⇒ \(2+1=3\) meias.</div>
+<div class="resp">Resposta: 3 meias (o pior caso é sair uma preta e uma branca antes da terceira).</div>
+</article>
+
+<article id="q4">
+<h2>Questão 4 – Triângulos com 12 pontos</h2>
+<span class="tag">Análise combinatória</span>
+<div class="enun">São dados 12 pontos em um plano, dos quais 5 e somente 5 estão alinhados. Quantos triângulos podem ser formados com vértices em 3 quaisquer dos 12 pontos?</div>
+
+<p><strong>Ideia:</strong> um triângulo exige 3 pontos <em>não colineares</em>. Conta-se todas as ternas e descontam-se as colineares.</p>
+<div class="formula">\[ C(n,k)=\frac{n!}{k!\,(n-k)!} \]</div>
+<p><strong>Todas as ternas</strong> (a ordem dos vértices não importa):</p>
+\[ C(12,3)=\frac{12\cdot11\cdot10}{3\cdot2\cdot1}=220 \]
+<p><strong>Ternas colineares:</strong> qualquer escolha de 3 entre os 5 alinhados (nenhuma outra terna é colinear):</p>
+\[ C(5,3)=\frac{5!}{3!\,2!}=10 \]
+\[ C(12,3)-C(5,3)=220-10=210 \]
+<div class="resp">Resposta: 210 triângulos.</div>
+</article>
+
+<article id="q5">
+<h2>Questão 5 – Duas pessoas em 10 cadeiras</h2>
 <span class="tag">Análise combinatória</span>
 <div class="enun">Duas pessoas distintas vão se sentar em 10 cadeiras numeradas (1 a 10), de modo que haja pelo menos uma cadeira entre elas. De quantas formas isso pode ser feito?</div>
 
@@ -96,27 +194,36 @@ th{background:var(--formula)}
 <p class="note">Se as pessoas fossem indistinguíveis, a resposta seria 36. Pelo enunciado (“duas pessoas” distintas), vale 72.</p>
 </article>
 
-<!-- ============ Q2 ============ -->
-<article id="q2">
-<h2>Questão 2 – Escolher 5 questões entre 7</h2>
-<span class="tag">Análise combinatória</span>
-<div class="enun">Uma prova tem 7 questões e o aluno deve resolver apenas 5. De quantas formas ele pode escolher essas 5 questões?</div>
+<h2 class="grupo">Probabilidade de eventos</h2>
+<article id="q6">
+<h2>Questão 6 – Exclusão mútua e independência</h2>
+<span class="tag">Regra da união · Independência</span>
+<div class="enun">Sejam A e B eventos com \(P(A)=0{,}4\), \(P(A\cup B)=0{,}7\) e \(P(B)=p\).<br>
+a) Para quais valores de p A e B são mutuamente exclusivos? b) Para quais valores de p são independentes?</div>
 
-<p><strong>Ideia central:</strong> a ordem de escolha não importa; só quais questões ficam no conjunto. Isso é <strong>combinação</strong>.</p>
-<h3>Fórmula</h3>
-<div class="formula">\[ C(n,k)=\frac{n!}{k!\,(n-k)!} \]</div>
-<p>Aqui \(n=7\) (questões na prova) e \(k=5\) (a resolver).</p>
-<h3>Aplicação</h3>
-\[ C(7,5)=\frac{7!}{5!\,2!}=\frac{7\cdot 6\cdot 5!}{5!\cdot 2!}=\frac{7\cdot 6}{2\cdot 1}=\frac{42}{2}=21 \]
-<h3>Propriedade útil (Stiefel/simetria)</h3>
-<div class="formula">\[ C(n,k)=C(n,n-k) \]</div>
-<p>Escolher 5 para resolver é o mesmo que escolher 2 para deixar de fora: \(C(7,5)=C(7,2)=\dfrac{7\cdot6}{2}=21\).</p>
-<div class="resp">Resposta: 21 formas.</div>
+<h3>Ponto de partida: a interseção via regra da união</h3>
+<div class="formula">\[ P(A\cup B)=P(A)+P(B)-P(A\cap B) \]</div>
+\[ P(A\cap B)=P(A)+P(B)-P(A\cup B)=0{,}4+p-0{,}7=p-0{,}3 \]
+<p><strong>Valores possíveis de p:</strong> \(P(A\cap B)\ge0\Rightarrow p\ge0{,}3\); e \(P(A\cup B)\ge P(B)\Rightarrow p\le0{,}7\). Logo \(0{,}3\le p\le0{,}7\).</p>
+
+<h3>a) Mutuamente exclusivos: \(P(A\cap B)=0\)</h3>
+\[ p-0{,}3=0\ \Rightarrow\ p=0{,}3 \]
+<p>Verificação: \(P(A\cup B)=0{,}4+0{,}3=0{,}7\). ✔</p>
+
+<h3>b) Independentes: \(P(A\cap B)=P(A)\,P(B)\)</h3>
+\[ p-0{,}3=0{,}4\,p\ \Rightarrow\ 0{,}6\,p=0{,}3\ \Rightarrow\ p=0{,}5 \]
+<p>Verificação: \(P(A\cap B)=0{,}2=0{,}4\cdot0{,}5\). ✔</p>
+
+<table>
+<tr><th>Pergunta</th><th>Condição</th><th>p</th></tr>
+<tr><td>a) Mutuamente exclusivos</td><td>\(P(A\cap B)=0\)</td><td>0,3</td></tr>
+<tr><td>b) Independentes</td><td>\(P(A\cap B)=P(A)P(B)\)</td><td>0,5</td></tr>
+</table>
+<p class="note">Eventos mutuamente exclusivos com probabilidade positiva <em>não</em> são independentes: saber que A ocorreu garante que B não ocorreu. Por isso \(p=0{,}3\) não serve para (b).</p>
 </article>
 
-<!-- ============ Q3 ============ -->
-<article id="q3">
-<h2>Questão 3 – Restaurante: salada ou carne</h2>
+<article id="q7">
+<h2>Questão 7 – Restaurante: salada ou carne</h2>
 <span class="tag">Probabilidade condicional · Prob. total · Bayes</span>
 <div class="enun">Um restaurante apresenta dois tipos de refeições: salada completa e prato à base de carne. 20% dos clientes homens preferem salada; 30% das mulheres preferem carne; 75% dos clientes são homens. Eventos: H (homem), M (mulher), S (prefere salada), C (prefere carne).<br>
 a) \(P(H)\), \(P(S|H)\) e \(P(C|H)\) &nbsp; b) \(P(S\cup H)\) e \(P(S\cap H)\) &nbsp; c) \(P(M|S)\)</div>
@@ -162,9 +269,28 @@ a) \(P(H)\), \(P(S|H)\) e \(P(C|H)\) &nbsp; b) \(P(S\cup H)\) e \(P(S\cap H)\) &
 <p class="note">Mesmo sendo só 25% dos clientes, as mulheres são mais da metade de quem prefere salada, pois 70% delas a escolhem contra 20% dos homens.</p>
 </article>
 
-<!-- ============ Q4 ============ -->
-<article id="q4">
-<h2>Questão 4 – Independência de A e B<sup>C</sup></h2>
+<h2 class="grupo">Demonstrações: f(x), E(X), Var(X)</h2>
+<article id="q8">
+<h2>Questão 8 – A pmf de Poisson soma 1</h2>
+<span class="tag">Demonstração · f(x) · Série exponencial</span>
+<div class="enun">Dada a série \(\displaystyle\sum_{k=0}^{\infty}\frac{a^k}{k!}=e^a\), mostre que \(\displaystyle\sum_{x=0}^{\infty}\frac{e^{-\lambda}\lambda^x}{x!}=1\).</div>
+
+<p>Isto verifica que \(f(x)=e^{-\lambda}\lambda^x/x!\) é uma distribuição de probabilidade válida (Poisson).</p>
+
+<h3>Passo 1 – Tirar o fator constante da soma (linearidade)</h3>
+<p>\(e^{-\lambda}\) não depende de \(x\):</p>
+\[ \sum_{x=0}^{\infty}\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\sum_{x=0}^{\infty}\frac{\lambda^x}{x!} \]
+<h3>Passo 2 – Reconhecer a série dada</h3>
+<p>Com \(a=\lambda\) e índice \(x\) no lugar de \(k\):</p>
+<div class="formula">\[ \sum_{x=0}^{\infty}\frac{\lambda^x}{x!}=e^{\lambda} \]</div>
+<h3>Passo 3 – Substituir e simplificar</h3>
+<p>Propriedade \(a^m\cdot a^n=a^{m+n}\):</p>
+\[ e^{-\lambda}\cdot e^{\lambda}=e^{-\lambda+\lambda}=e^0=1 \qquad\blacksquare \]
+<p class="note">A demonstração não depende de \(\lambda>0\); a série converge para qualquer real. Papel análogo ao da série geométrica na Questão 10, agora com a série exponencial.</p>
+</article>
+
+<article id="q9">
+<h2>Questão 9 – Independência de A e B<sup>C</sup></h2>
 <span class="tag">Demonstração · Independência</span>
 <div class="enun">Sejam A e B eventos de um mesmo espaço amostral. Se A e B são independentes, prove que A e B<sup>C</sup> também são independentes.<br>
 a) Escreva a “fórmula” que deseja provar. b) Pense em escrever A em termos de B e B<sup>C</sup>.</div>
@@ -190,37 +316,8 @@ a) Escreva a “fórmula” que deseja provar. b) Pense em escrever A em termos 
 <p class="note">O resultado é simétrico: também são independentes \(A^C\) e \(B\), e \(A^C\) e \(B^C\) (basta repetir o argumento trocando os papéis).</p>
 </article>
 
-<!-- ============ Q5 ============ -->
-<article id="q5">
-<h2>Questão 5 – Exclusão mútua e independência</h2>
-<span class="tag">Regra da união · Independência</span>
-<div class="enun">Sejam A e B eventos com \(P(A)=0{,}4\), \(P(A\cup B)=0{,}7\) e \(P(B)=p\).<br>
-a) Para quais valores de p A e B são mutuamente exclusivos? b) Para quais valores de p são independentes?</div>
-
-<h3>Ponto de partida: a interseção via regra da união</h3>
-<div class="formula">\[ P(A\cup B)=P(A)+P(B)-P(A\cap B) \]</div>
-\[ P(A\cap B)=P(A)+P(B)-P(A\cup B)=0{,}4+p-0{,}7=p-0{,}3 \]
-<p><strong>Valores possíveis de p:</strong> \(P(A\cap B)\ge0\Rightarrow p\ge0{,}3\); e \(P(A\cup B)\ge P(B)\Rightarrow p\le0{,}7\). Logo \(0{,}3\le p\le0{,}7\).</p>
-
-<h3>a) Mutuamente exclusivos: \(P(A\cap B)=0\)</h3>
-\[ p-0{,}3=0\ \Rightarrow\ p=0{,}3 \]
-<p>Verificação: \(P(A\cup B)=0{,}4+0{,}3=0{,}7\). ✔</p>
-
-<h3>b) Independentes: \(P(A\cap B)=P(A)\,P(B)\)</h3>
-\[ p-0{,}3=0{,}4\,p\ \Rightarrow\ 0{,}6\,p=0{,}3\ \Rightarrow\ p=0{,}5 \]
-<p>Verificação: \(P(A\cap B)=0{,}2=0{,}4\cdot0{,}5\). ✔</p>
-
-<table>
-<tr><th>Pergunta</th><th>Condição</th><th>p</th></tr>
-<tr><td>a) Mutuamente exclusivos</td><td>\(P(A\cap B)=0\)</td><td>0,3</td></tr>
-<tr><td>b) Independentes</td><td>\(P(A\cap B)=P(A)P(B)\)</td><td>0,5</td></tr>
-</table>
-<p class="note">Eventos mutuamente exclusivos com probabilidade positiva <em>não</em> são independentes: saber que A ocorreu garante que B não ocorreu. Por isso \(p=0{,}3\) não serve para (b).</p>
-</article>
-
-<!-- ============ Q6 ============ -->
-<article id="q6">
-<h2>Questão 6 – E(X) do modelo geométrico</h2>
+<article id="q10">
+<h2>Questão 10 – E(X) do modelo geométrico</h2>
 <span class="tag">Demonstração · Esperança · Série geométrica</span>
 <div class="enun">X assume valores \(x=0,1,2,\dots\) com \(P(X=x)=p(1-p)^x\). Mostre que \(E(X)=\dfrac{1-p}{p}\). (Dica: série geométrica \(\sum y^n=\frac1{1-y}\).)</div>
 
@@ -245,81 +342,8 @@ a) Para quais valores de p A e B são mutuamente exclusivos? b) Para quais valor
 <p class="note"><strong>Alternativa:</strong> derivando a série geométrica, \(\sum x\,q^{x-1}=\frac{1}{(1-q)^2}\); multiplicando por \(pq\) chega-se ao mesmo resultado. As trocas de ordem são válidas porque os termos são não negativos e a série converge (\(|q|<1\)).</p>
 </article>
 
-<!-- ============ Q7 ============ -->
-<article id="q7">
-<h2>Questão 7 (extra) – Triângulos com 12 pontos</h2>
-<span class="tag">Análise combinatória</span>
-<div class="enun">São dados 12 pontos em um plano, dos quais 5 e somente 5 estão alinhados. Quantos triângulos podem ser formados com vértices em 3 quaisquer dos 12 pontos?</div>
-
-<p><strong>Ideia:</strong> um triângulo exige 3 pontos <em>não colineares</em>. Conta-se todas as ternas e descontam-se as colineares.</p>
-<div class="formula">\[ C(n,k)=\frac{n!}{k!\,(n-k)!} \]</div>
-<p><strong>Todas as ternas</strong> (a ordem dos vértices não importa):</p>
-\[ C(12,3)=\frac{12\cdot11\cdot10}{3\cdot2\cdot1}=220 \]
-<p><strong>Ternas colineares:</strong> qualquer escolha de 3 entre os 5 alinhados (nenhuma outra terna é colinear):</p>
-\[ C(5,3)=\frac{5!}{3!\,2!}=10 \]
-\[ C(12,3)-C(5,3)=220-10=210 \]
-<div class="resp">Resposta: 210 triângulos.</div>
-</article>
-
-<!-- ============ Q8 ============ -->
-<article id="q8">
-<h2>Questão 8 (extra) – Meias na gaveta</h2>
-<span class="tag">Princípio da casa dos pombos</span>
-<div class="enun">Em uma gaveta há seis pares de meias pretas e seis pares de meias brancas. Quantas meias é preciso retirar para que, com certeza, se consiga um par de meias da mesma cor? O ChatGPT respondeu “4 meias”. Está correto?</div>
-
-<p><strong>A resposta do ChatGPT (4) está errada. A correta é 3.</strong></p>
-<p><strong>Situação:</strong> 12 meias pretas e 12 brancas; só existem <em>duas cores</em>.</p>
-<ul>
-<li><strong>2 meias não bastam:</strong> no pior caso, uma preta e uma branca, sem par de mesma cor.</li>
-<li><strong>3 meias bastam:</strong> são 3 “pombos” (meias) para 2 “casas” (cores); alguma cor aparece pelo menos 2 vezes.</li>
-</ul>
-<div class="formula"><strong>Princípio da casa dos pombos:</strong> com \(n+1\) objetos em \(n\) casas, alguma casa tem pelo menos 2 objetos. Aqui \(n=2\) cores ⇒ \(2+1=3\) meias.</div>
-<div class="resp">Resposta: 3 meias (o pior caso é sair uma preta e uma branca antes da terceira).</div>
-</article>
-
-<!-- ============ Q9 ============ -->
-<article id="q9">
-<h2>Questão 9 – Simplificação de \(\prod e^{\ln k}\)</h2>
-<span class="tag">Produtório · Logaritmo · Exponencial</span>
-<div class="enun">Simplifique \(\displaystyle\prod_{k=1}^{n}e^{\ln(k)}\) em função de \(n\).</div>
-
-<h3>Passo 1 – Simplificar cada fator</h3>
-<p>\(\ln\) é o logaritmo na base \(e\). Aplica-se a propriedade \(a^{\log_a b}=b\) com \(a=e\), \(b=k\):</p>
-<div class="formula">\[ e^{\ln(k)}=e^{\log_e(k)}=k \]</div>
-<h3>Passo 2 – Reescrever o produtório</h3>
-\[ \prod_{k=1}^{n}e^{\ln(k)}=\prod_{k=1}^{n}k=1\cdot2\cdot3\cdots n \]
-<h3>Passo 3 – Identificar o fatorial</h3>
-<div class="formula">\[ n!=\prod_{k=1}^{n}k \]</div>
-<div class="resp">\(\displaystyle\prod_{k=1}^{n}e^{\ln(k)}=n!\)</div>
-
-<h3>Verificação por outro caminho</h3>
-<p>O produto de exponenciais vira exponencial da soma dos expoentes, e a soma de logs é o log do produto:</p>
-\[ \prod_{k=1}^{n}e^{\ln k}=e^{\sum_{k=1}^{n}\ln k}=e^{\ln(1\cdot2\cdots n)}=e^{\ln(n!)}=n! \]
-<p class="note">Ideia-chave: o log transforma produtório em somatório (central em verossimilhança).</p>
-</article>
-
-<!-- ============ Q10 ============ -->
-<article id="q10">
-<h2>Questão 10 – A pmf de Poisson soma 1</h2>
-<span class="tag">Demonstração · f(x) · Série exponencial</span>
-<div class="enun">Dada a série \(\displaystyle\sum_{k=0}^{\infty}\frac{a^k}{k!}=e^a\), mostre que \(\displaystyle\sum_{x=0}^{\infty}\frac{e^{-\lambda}\lambda^x}{x!}=1\).</div>
-
-<p>Isto verifica que \(f(x)=e^{-\lambda}\lambda^x/x!\) é uma distribuição de probabilidade válida (Poisson).</p>
-
-<h3>Passo 1 – Tirar o fator constante da soma (linearidade)</h3>
-<p>\(e^{-\lambda}\) não depende de \(x\):</p>
-\[ \sum_{x=0}^{\infty}\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\sum_{x=0}^{\infty}\frac{\lambda^x}{x!} \]
-<h3>Passo 2 – Reconhecer a série dada</h3>
-<p>Com \(a=\lambda\) e índice \(x\) no lugar de \(k\):</p>
-<div class="formula">\[ \sum_{x=0}^{\infty}\frac{\lambda^x}{x!}=e^{\lambda} \]</div>
-<h3>Passo 3 – Substituir e simplificar</h3>
-<p>Propriedade \(a^m\cdot a^n=a^{m+n}\):</p>
-\[ e^{-\lambda}\cdot e^{\lambda}=e^{-\lambda+\lambda}=e^0=1 \qquad\blacksquare \]
-<p class="note">A demonstração não depende de \(\lambda>0\); a série converge para qualquer real. Papel análogo ao da série geométrica na Questão 6, agora com a série exponencial.</p>
-</article>
-
 <hr>
-<p class="note">Tópicos cobertos: produtório/log/exponencial (Q9, Q10), análise combinatória (Q1, Q2, Q7, Q8), probabilidade (Q3, Q4, Q5) e demonstrações de f(x)/E(X) (Q6, Q10).</p>
+<p class="note">Tópicos cobertos: produtório/log/exponencial (Q1), análise combinatória (Q2–Q5), probabilidade de eventos (Q6–Q7) e demonstrações (Q8–Q10). Produto cartesiano não apareceu nesta prova.</p>
 </main>
 </body>
 </html>
