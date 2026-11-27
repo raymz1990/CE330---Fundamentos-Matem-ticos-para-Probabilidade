@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CE330 – Cola</title>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:296mm;overflow:hidden}
+body{width:210mm;font-family:Calibri,Arial,sans-serif;font-size:8pt;line-height:1.2;color:#000}
+/* 4 colunas de 40 mm, 4 mm entre elas */
+main{width:172mm;height:288mm;margin:4mm 0 0 19mm;column-count:4;column-gap:4mm;column-fill:auto;column-rule:.3pt dashed #888}
+h2{font-size:8pt;background:#000;color:#fff;text-align:center;margin:0 0 .6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
+div{border-bottom:.3pt solid #999;padding:.4mm 0 .5mm;break-inside:avoid}
+p{overflow-wrap:break-word}
+b.q{background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+sub,sup{font-size:6pt;line-height:0}
+</style>
+</head>
+<body>
+<main>
+
+<h2>PROVA</h2>
+<div><p><b class="q">1) ∏<sub>k=1</sub><sup>n</sup> e<sup>ln k</sup></b></p>
+<p>e<sup>ln k</sup>=k ⇒ ∏k = 1·2·…·n = <b>n!</b></p></div>
+
+<div><p><b class="q">2) Prova: 7 questões, escolher 5</b></p>
+<p>C(7,5)=7!/(5!2!)=7·6/2=<b>21</b></p></div>
+
+<div><p><b class="q">3) 6 pares pretos, 6 brancos. Mín. p/ par da mesma cor? (“4” está certo?)</b></p>
+<p><b>Errado: 3.</b> 2 cores, pior caso 1P+1B; a 3ª repete (casa dos pombos: n+1 objetos, n=2).</p></div>
+
+<div><p><b class="q">4) 12 pontos, só 5 alinhados. Triângulos?</b></p>
+<p>C(12,3)−C(5,3)=220−10=<b>210</b></p></div>
+
+<div><p><b class="q">5) 2 pessoas, 10 cadeiras, ≥1 cadeira entre elas</b></p>
+<p>C(10,2)=45; vizinhas: 9</p>
+<p>(45−9)·2! = 36·2 = <b>72</b></p>
+<p>ou A(10,2)−9·2=90−18=72</p></div>
+
+<div><p><b class="q">6) P(A)=0,4; P(A∪B)=0,7; P(B)=p</b></p>
+<p>P(A∩B)=0,4+p−0,7=p−0,3</p>
+<p>(0,3≤p≤0,7)</p>
+<p>a) Excl.: P(A∩B)=0 ⇒ <b>p=0,3</b></p>
+<p>b) Indep.: p−0,3=0,4p ⇒ 0,6p=0,3 ⇒ <b>p=0,5</b></p></div>
+
+<div><p><b class="q">7) 75% homens(H); 20% dos H salada(S); 30% das mulheres(M) carne(C)</b></p>
+<p>P(H)=0,75; P(M)=0,25</p>
+<p>a) P(S|H)=<b>0,20</b>; P(C|H)=1−0,2=<b>0,80</b>; P(S|M)=1−0,3=0,70</p>
+<p>b) P(S)=P(S|H)P(H)+P(S|M)P(M)=0,15+0,175=<b>0,325</b></p>
+<p>P(S∩H)=0,2·0,75=<b>0,15</b></p>
+<p>P(S∪H)=0,325+0,75−0,15=<b>0,925</b></p>
+<p>(P(C∩H)=0,60; P(C∪H)=0,825)</p>
+<p>c) P(M|S)=P(S|M)P(M)/P(S)=0,175/0,325=<b>7/13≈0,538</b></p></div>
+
+<div><p><b class="q">8) Dado Σa<sup>k</sup>/k!=e<sup>a</sup>, mostre Σ<sub>x=0</sub><sup>∞</sup> e<sup>−λ</sup>λ<sup>x</sup>/x! = 1</b></p>
+<p>= e<sup>−λ</sup> Σλ<sup>x</sup>/x! = e<sup>−λ</sup>e<sup>λ</sup> = e<sup>0</sup> = <b>1</b> ∎</p></div>
+
+<div><p><b class="q">9) A, B indep. ⇒ A, B<sup>C</sup> indep.</b></p>
+<p>Provar: P(A∩B<sup>C</sup>)=P(A)P(B<sup>C</sup>)</p>
+<p>A=(A∩B)∪(A∩B<sup>C</sup>), disjuntos</p>
+<p>P(A)=P(A∩B)+P(A∩B<sup>C</sup>)</p>
+<p>P(A∩B<sup>C</sup>)=P(A)−P(A∩B)</p>
+<p>=P(A)−P(A)P(B)</p>
+<p>=P(A)[1−P(B)]=P(A)P(B<sup>C</sup>) ∎</p></div>
+
+<div><p><b class="q">10) P(X=x)=p(1−p)<sup>x</sup>, x=0,1,… Mostre E(X)=(1−p)/p</b></p>
+<p>q=1−p; Σq<sup>x</sup>=1/(1−q)</p>
+<p>E(X)=Σx·p·q<sup>x</sup>=pS, S=Σxq<sup>x</sup></p>
+<p>S−qS=Σ<sub>x=1</sub><sup>∞</sup>q<sup>x</sup>=q/(1−q)</p>
+<p>S=q/(1−q)²=q/p²</p>
+<p>E(X)=p·q/p²=q/p=<b>(1−p)/p</b> ∎</p></div>
+
+<h2>DEMONSTRAÇÕES</h2>
+<div><p>f(x)≥0, Σf(x)=1; E(X)=Σx f(x)</p>
+<p>E(X²)=Σx² f(x)</p>
+<p><b>Var=E(X²)−E(X)²</b></p>
+<p>=E[X(X−1)]+E(X)−E(X)²</p>
+<p>E(aX+b)=aE(X)+b</p>
+<p>Var(aX+b)=a²Var(X)</p></div>
+
+<div><p><b class="q">Geométrica: Var(X)</b></p>
+<p>Σq<sup>x</sup>=(1−q)<sup>−1</sup>; derivando 2x:</p>
+<p>Σx(x−1)q<sup>x−2</sup>=2/(1−q)³=2/p³</p>
+<p>E[X(X−1)]=pq²·2/p³=2q²/p²</p>
+<p>Var=2q²/p²+q/p−q²/p²</p>
+<p>=q(q+p)/p²=<b>(1−p)/p²</b> ∎</p></div>
+
+<div><p><b class="q">Poisson: E, Var</b> (x/x!=1/(x−1)!)</p>
+<p>E=Σ<sub>x≥1</sub> e<sup>−λ</sup>λ<sup>x</sup>/(x−1)!</p>
+<p>=λe<sup>−λ</sup>Σλ<sup>x−1</sup>/(x−1)!=λe<sup>−λ</sup>e<sup>λ</sup>=<b>λ</b></p>
+<p>E[X(X−1)]=λ²e<sup>−λ</sup>Σ<sub>x≥2</sub>λ<sup>x−2</sup>/(x−2)!=λ²</p>
+<p>Var=λ²+λ−λ²=<b>λ</b> ∎</p></div>
+
+<div><p><b class="q">Bernoulli:</b> f=p<sup>x</sup>(1−p)<sup>1−x</sup>, x=0,1</p>
+<p>Σf=(1−p)+p=1</p>
+<p>E=0·(1−p)+1·p=<b>p</b></p>
+<p>X²=X ⇒ E(X²)=p</p>
+<p>Var=p−p²=<b>p(1−p)</b> ∎</p></div>
+
+<div><p><b class="q">Binomial:</b> f=C(n,x)p<sup>x</sup>q<sup>n−x</sup></p>
+<p>Σf=(p+q)<sup>n</sup>=1</p>
+<p>x·C(n,x)=n·C(n−1,x−1)</p>
+<p>E=npΣ<sub>x≥1</sub>C(n−1,x−1)p<sup>x−1</sup>q<sup>n−x</sup></p>
+<p>=np(p+q)<sup>n−1</sup>=<b>np</b></p>
+<p>x(x−1)C(n,x)=n(n−1)C(n−2,x−2)</p>
+<p>E[X(X−1)]=n(n−1)p²(p+q)<sup>n−2</sup></p>
+<p>=n(n−1)p²</p>
+<p>Var=n(n−1)p²+np−n²p²</p>
+<p>=<b>np(1−p)</b> ∎</p></div>
+
+<div><p><b class="q">Uniforme 1..n:</b> f=1/n</p>
+<p>E=(n+1)/2</p>
+<p>E(X²)=(n+1)(2n+1)/6</p>
+<p>Var=(n²−1)/12</p></div>
+
+<h2>PROBABILIDADE</h2>
+<div><p>P(A<sup>C</sup>)=1−P(A)</p>
+<p>P(A∪B)=P(A)+P(B)−P(A∩B)</p>
+<p>P(A|B)=P(A∩B)/P(B)</p>
+<p>P(A∩B)=P(A|B)P(B)</p>
+<p>Total: P(A)=ΣP(A|B<sub>i</sub>)P(B<sub>i</sub>)</p>
+<p>Bayes: P(B|A)=P(A|B)P(B)/P(A)</p>
+<p>Indep.: P(A∩B)=P(A)P(B)</p>
+<p>Excl.: P(A∩B)=0</p>
+<p>A−B=A∩B<sup>C</sup></p>
+<p>(A∪B)<sup>C</sup>=A<sup>C</sup>∩B<sup>C</sup></p>
+<p>(A∩B)<sup>C</sup>=A<sup>C</sup>∪B<sup>C</sup></p>
+<p>A∩(B∪C)=(A∩B)∪(A∩C)</p>
+<p>A∪(B∩C)=(A∪B)∩(A∪C)</p>
+<p>Só A: A∩B<sup>C</sup>∩C<sup>C</sup></p>
+<p>Nenhum: A<sup>C</sup>∩B<sup>C</sup>∩C<sup>C</sup></p>
+<p>≥2: (A∩B)∪(A∩C)∪(B∩C)</p></div>
+
+<h2>LOG / EXP</h2>
+<div><p>a<sup>m</sup>a<sup>n</sup>=a<sup>m+n</sup>; a<sup>m</sup>/a<sup>n</sup>=a<sup>m−n</sup></p>
+<p>(a<sup>m</sup>)<sup>n</sup>=a<sup>mn</sup>; a<sup>−n</sup>=1/a<sup>n</sup>; a<sup>0</sup>=1</p>
+<p>log<sub>a</sub>b=x ⇔ a<sup>x</sup>=b</p>
+<p>a<sup>log<sub>a</sub>b</sup>=b; e<sup>ln x</sup>=x; ln e<sup>x</sup>=x</p>
+<p>ln(bc)=ln b+ln c</p>
+<p>ln(b/c)=ln b−ln c</p>
+<p>ln b<sup>n</sup>=n ln b; ln 1=0; ln e=1</p>
+<p>log<sub>a</sub>b=log<sub>c</sub>b/log<sub>c</sub>a=1/log<sub>b</sub>a</p>
+<p>3<sup>x+1</sup>=81 ⇒ x=3; log<sub>2</sub>x=5 ⇒ x=32</p></div>
+
+<h2>SOMATÓRIO / PRODUTÓRIO</h2>
+<div><p>Σ(ka<sub>i</sub>+b<sub>i</sub>)=kΣa<sub>i</sub>+Σb<sub>i</sub>; Σ<sub>1</sub><sup>n</sup>c=nc</p>
+<p>ΣΣa<sub>i</sub>b<sub>j</sub>=(Σa<sub>i</sub>)(Σb<sub>j</sub>)</p>
+<p>Σi=n(n+1)/2</p>
+<p>Σi²=n(n+1)(2n+1)/6</p>
+<p>PA: a<sub>n</sub>=a<sub>1</sub>+(n−1)r</p>
+<p>S<sub>n</sub>=(a<sub>1</sub>+a<sub>n</sub>)n/2</p>
+<p>PG: a<sub>n</sub>=a<sub>1</sub>q<sup>n−1</sup></p>
+<p>S<sub>n</sub>=a<sub>1</sub>(q<sup>n</sup>−1)/(q−1)</p>
+<p>Σ<sub>0</sub><sup>n</sup>ar<sup>j</sup>=a(r<sup>n+1</sup>−1)/(r−1)</p>
+<p>Σ<sub>0</sub><sup>∞</sup>ar<sup>j</sup>=a/(1−r), |r|&lt;1</p>
+<p>Σ<sub>0</sub><sup>n</sup>2<sup>k</sup>=2<sup>n+1</sup>−1; 1+½+¼+…=2</p>
+<p>Σxq<sup>x</sup>=q/(1−q)²</p>
+<p>Telesc.: Σ<sub>1</sub><sup>n</sup>(a<sub>i</sub>−a<sub>i−1</sub>)=a<sub>n</sub>−a<sub>0</sub></p>
+<p>Σ<sub>1</sub><sup>20</sup>(5i+2)=5·210+40=1090</p>
+<p>Σ<sub>1</sub><sup>3</sup>ln(2i)=ln 48</p></div>
+
+<div><p>∏c=c<sup>n</sup>; ∏ca<sub>i</sub>=c<sup>n</sup>∏a<sub>i</sub>; ∏k=n!</p>
+<p>∏e<sup>a<sub>k</sub></sup>=e<sup>Σa<sub>k</sub></sup>; ln∏a<sub>k</sub>=Σln a<sub>k</sub></p>
+<p>∏<sub>1</sub><sup>n</sup>ln(e<sup>k</sup>)=n!</p>
+<p>∏<sub>1</sub><sup>n</sup>e<sup>2k</sup>=e<sup>n(n+1)</sup></p>
+<p>∏<sub>1</sub><sup>4</sup>e<sup>3k+1</sup>=e<sup>34</sup></p>
+<p>∏<sub>1</sub><sup>n</sup>a<sup>k²</sup>=a<sup>n(n+1)(2n+1)/6</sup></p>
+<p>∏<sub>1</sub><sup>n</sup>e<sup>ln(k+1)−ln k</sup>=n+1</p>
+<p>∏<sub>1</sub><sup>6</sup>3i=3<sup>6</sup>·6!; ∏<sub>1</sub><sup>5</sup>10<sup>k</sup>=10<sup>15</sup></p></div>
+
+<h2>CONTAGEM</h2>
+<div><p>“e”→multiplica; “ou”→soma</p>
+<p>Ordem, repete: m<sup>r</sup></p>
+<p>Arranjo: A(m,r)=m!/(m−r)!</p>
+<p>Permutação: P<sub>n</sub>=n!</p>
+<p>Comb.: C(n,p)=n!/[p!(n−p)!]</p>
+<p>Circular: (n−1)!</p>
+<p>Repetidas: n!/(n<sub>1</sub>!…n<sub>k</sub>!)</p>
+<p>Com repetição: C(n+p−1,p)</p>
+<p>(x<sub>1</sub>+…+x<sub>n</sub>=p, x<sub>i</sub>≥0)</p>
+<p>≥1 = total − nenhum</p>
+<p>C(n,p)=C(n,n−p)</p>
+<p>C(n,p)+C(n,p+1)=C(n+1,p+1)</p>
+<p>(a+x)<sup>n</sup>=ΣC(n,k)a<sup>k</sup>x<sup>n−k</sup></p>
+<p>ΣC(n,k)=2<sup>n</sup></p>
+<p>(x+y)³=x³+3x²y+3xy²+y³</p>
+<p>|A∪B∪C|=Σ|A|−Σ|A∩B|+|A∩B∩C|</p>
+<p>Pombos: nk+1 em n casas ⇒ alguma ≥k+1</p></div>
+
+<div><p><b class="q">12 sim/não:</b> 2<sup>12</sup>=4096</p>
+<p><b class="q">Divisores de 2<sup>4</sup>3<sup>5</sup>:</b> 5·6=30</p>
+<p><b class="q">Pares, 3 alg. dist. {1,3,6,7,8,9}:</b> 2·5·4=40</p>
+<p><b class="q">Posição 68412 (1,2,4,6,8):</b> 72+18+5=95º</p>
+<p><b class="q">TEORIA:</b> 6!=720; começa T: 5!; T…A: 4!; começa vogal: 4·5!=480; vogais juntas: 3!4!=144</p>
+<p><b class="q">10 em fila, 2 juntos:</b> 2·9!</p></div>
+
+<div><p><b class="q">10 de 15:</b> C(15,10)=3003</p>
+<p><b class="q">3H de 10 e 2M de 10:</b> 120·45=5400</p>
+<p><b class="q">3 de 20:</b> 1140</p>
+<p><b class="q">4 cartas, ≥1 rei:</b> C(52,4)−C(48,4)=76145</p>
+<p><b class="q">Diagonais:</b> C(n,2)−n=n(n−3)/2</p>
+<p><b class="q">5 pts e 8 pts em paralelas, triâng.:</b> 5·C(8,2)+8·C(5,2)=220</p>
+<p><b class="q">Malha até (7,5):</b> C(12,5)=792</p>
+<p><b class="q">10 em 2 quartos de 5:</b> C(10,5)=252</p>
+<p><b class="q">Nove 0, seis 1 sem 11:</b> C(10,6)=210</p>
+<p><b class="q">Mesa, 4:</b> 3!=6</p>
+<p><b class="q">Roda 7, 2 separados:</b> 6!−2·5!=480</p>
+<p><b class="q">PEPPER:</b> 6!/(3!2!)=60</p>
+<p><b class="q">URUGUAI com vogal inicial:</b> 360+240=600</p></div>
+
+<div><p><b class="q">x+y+z=5:</b> C(7,5)=21; ≤5: C(8,5)=56</p>
+<p><b class="q">x+y+z=20, ≥2:</b> C(16,14)=120</p>
+<p><b class="q">4 sorvetes, 7 sabores:</b> C(10,4)=210</p>
+<p><b class="q">5 bolas iguais, 2 urnas:</b> 6</p>
+<p><b class="q">1–1000 div. 3 ou 7:</b> 333+142−47=428</p>
+<p><b class="q">37 crianças:</b> 37=12·3+1 ⇒ ≥4 no mesmo mês</p>
+<p><b class="q">5P,4V,6Am,7Vd,9Az; 4 iguais:</b> 5·3+1=16</p>
+<p><b class="q">5 moedas, 2 caras:</b> C(5,2)/2<sup>5</sup>=5/16</p></div>
+
+<h2>PRODUTO CARTESIANO</h2>
+<div><p>A×B={(a,b): a∈A, b∈B}</p>
+<p>|A×B|=|A|·|B|; A×∅=∅; A×B≠B×A</p>
+<p><b class="q">A⊂B ⇒ A×C⊂B×C:</b> (a,c)∈A×C ⇒ a∈A⊂B, c∈C ⇒ (a,c)∈B×C ∎</p>
+<p><b class="q">A×(B∩C)=(A×B)∩(A×C):</b> (a,x): a∈A∧x∈B∧x∈C ⇔ (a,x)∈A×B ∧ (a,x)∈A×C ∎ (∪: use ∨)</p>
+<p><b class="q">A×(B−C):</b> a∈A∧x∈B∧x∉C ⇔ (a,x)∈(A×B)−(A×C) ∎</p></div>
+
+
+<h2>RESUMO E, Var</h2>
+<div><p>Bernoulli: p ; p(1−p)</p>
+<p>Binomial: np ; np(1−p)</p>
+<p>Geométrica: (1−p)/p ; (1−p)/p²</p>
+<p>Poisson: λ ; λ</p>
+<p>Uniforme: (n+1)/2 ; (n²−1)/12</p>
+<p>e<sup>a</sup>=Σa<sup>k</sup>/k!</p>
+<p>Σq<sup>x</sup>=1/(1−q), |q|&lt;1</p>
+<p>Σxq<sup>x−1</sup>=1/(1−q)²</p>
+<p>Σx(x−1)q<sup>x−2</sup>=2/(1−q)³</p></div>
+
+<h2>MAIS EXERCÍCIOS</h2>
+<div><p><b class="q">3<sup>−2</sup>; (5²)³; (½)<sup>−3</sup>:</b> 1/9; 5<sup>6</sup>; 8</p>
+<p><b class="q">log<sub>2</sub>16+log<sub>2</sub>8:</b> 7</p>
+<p><b class="q">log<sub>5</sub>25−log<sub>5</sub>5:</b> 1</p>
+<p><b class="q">log<sub>3</sub>27<sup>1/3</sup>:</b> 1</p>
+<p><b class="q">2<sup>x</sup>=32:</b> x=5</p>
+<p><b class="q">Σ<sub>1</sub><sup>4</sup>k·2<sup>k</sup>:</b> 98</p>
+<p><b class="q">Σ<sub>1</sub><sup>5</sup>k²2<sup>−k</sup>:</b> 141/32</p>
+<p><b class="q">Σ<sub>a</sub><sup>b</sup>i²:</b> Σ<sub>1</sub><sup>b</sup>i²−Σ<sub>1</sub><sup>a−1</sup>i²</p>
+<p><b class="q">∏<sub>1</sub><sup>4</sup>e<sup>k</sup>:</b> e<sup>10</sup></p>
+<p><b class="q">∏<sub>1</sub><sup>4</sup>(5j−3):</b> 2856</p>
+<p><b class="q">Telefones 7 díg.:</b> 10<sup>7</sup></p>
+<p><b class="q">5 cartas c/ reposição:</b> 52<sup>5</sup></p>
+<p><b class="q">sem reposição, em ordem:</b> 52·51·50·49·48</p>
+<p><b class="q">Bandeira 5 listras, 8 cores distintas:</b> A(8,5)=6720</p>
+<p><b class="q">6H e 4M, classificações:</b> 10!; separadas: 6!·4!=17280</p></div>
+
+<h2>CONJUNTOS</h2>
+<div><p>(A<sup>C</sup>)<sup>C</sup>=A; A∪A<sup>C</sup>=Ω; A∩A<sup>C</sup>=∅</p>
+<p>A∪A=A∩A=A</p>
+<p>A∪(A∩B)=A=A∩(A∪B)</p>
+<p>A⊂B ⇔ A∩B=A ⇔ B<sup>C</sup>⊂A<sup>C</sup></p>
+<p>A△B=(A−B)∪(B−A)</p>
+<p>Partes: 2<sup>n</sup> subconjuntos</p>
+<p>A=B: mostrar A⊂B e B⊂A</p>
+<p><b class="q">A∩(B∪A<sup>C</sup>)<sup>C</sup>:</b> A∩B<sup>C</sup>∩A=A∩B<sup>C</sup></p>
+<p>Os 3: A∩B∩C; ≥1: A∪B∪C</p>
+<p>A e B, não C: A∩B∩C<sup>C</sup></p>
+<p>No máx. 2: (A∩B∩C)<sup>C</sup></p></div>
+
+<h2>LÓGICA / PROVAS</h2>
+<div><p>p→q ≡ ¬p∨q ≡ ¬q→¬p</p>
+<p>¬(p→q) ≡ p∧¬q</p>
+<p>¬(p∧q) ≡ ¬p∨¬q</p>
+<p>¬(p∨q) ≡ ¬p∧¬q</p>
+<p>p↔q ≡ (p→q)∧(q→p)</p>
+<p>¬∀x P ≡ ∃x ¬P; ¬∃x P ≡ ∀x ¬P</p>
+<p>Direta: supor p, obter q</p>
+<p>Contrapositiva: ¬q ⇒ ¬p</p>
+<p>Absurdo: p∧¬q ⇒ contradição</p>
+<p>Indução: P(1); P(k)⇒P(k+1)</p>
+<p>Par: 2k; ímpar: 2k+1</p></div>
+
+</main>
+</body>
+</html>
