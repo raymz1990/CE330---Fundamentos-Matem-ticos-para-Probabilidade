@@ -105,35 +105,35 @@ th{background:var(--formula)}
 <div class="dica"><strong>Como provar igualdade de conjuntos:</strong> mostre \(\subseteq\) nos dois sentidos, ou use uma cadeia de “\(\Leftrightarrow\)” tomando um elemento genérico \((a,x)\).</div>
 </div>
 
-<div class="ex"><h4>Exercício 1.1 – Listar \(A\times B\) e \(B\times A\)</h4><span class="src">slides de Teoria de Conjuntos, Exemplo 1</span>
+<div class="ex" id="ex-1-1"><h4>Exercício 1.1 – Listar \(A\times B\) e \(B\times A\)</h4><span class="src">slides de Teoria de Conjuntos, Exemplo 1</span>
 <div class="enun">Sejam \(A=\{1,2\}\) e \(B=\{1,2,3\}\). Determine \(A\times B\) e \(B\times A\).</div>
 <p>Para cada elemento de \(A\), forma-se um par com cada elemento de \(B\):</p>
 \[ A\times B=\{(1,1),(1,2),(1,3),(2,1),(2,2),(2,3)\} \]
 \[ B\times A=\{(1,1),(1,2),(2,1),(2,2),(3,1),(3,2)\} \]
 <div class="resp">Ambos têm 6 elementos, mas são conjuntos diferentes: p.ex. \((1,3)\in A\times B\) e \((1,3)\notin B\times A\).</div></div>
 
-<div class="ex"><h4>Exercício 1.2 – Quantos elementos?</h4><span class="src">slides, Exemplo 2</span>
+<div class="ex" id="ex-1-2"><h4>Exercício 1.2 – Quantos elementos?</h4><span class="src">slides, Exemplo 2</span>
 <div class="enun">Quantos elementos tem \(A\times B\) se \(A\) tem \(m\) elementos e \(B\) tem \(n\)? E \(A\times B\times C\) com \(|A|=2,|B|=3,|C|=4\)?</div>
 <p>Cada um dos \(m\) elementos de \(A\) pode ser pareado com cada um dos \(n\) de \(B\):</p>
 \[ |A\times B|=m\cdot n \qquad |A\times B\times C|=2\cdot3\cdot4=24 \]
 <div class="resp">\(m\cdot n\) e 24.</div></div>
 
-<div class="ex"><h4>Exercício 1.3 – Aplicação: dado e moeda</h4>
+<div class="ex" id="ex-1-3"><h4>Exercício 1.3 – Aplicação: dado e moeda</h4>
 <div class="enun">Lança-se um dado e uma moeda. Descreva o espaço amostral e conte seus elementos.</div>
 <p>Dado: \(D=\{1,\dots,6\}\); moeda: \(M=\{K,C\}\). O resultado conjunto é um par ordenado:</p>
 \[ \Omega=D\times M,\qquad |\Omega|=6\cdot2=12 \]
 <div class="resp">12 resultados possíveis, p.ex. \((3,K)\).</div></div>
 
-<div class="ex"><h4>Exercício 1.4 – \(A\subseteq B\Rightarrow A\times C\subseteq B\times C\)</h4><span class="src">slides, “Prove que” 1</span>
+<div class="ex" id="ex-1-4"><h4>Exercício 1.4 – \(A\subseteq B\Rightarrow A\times C\subseteq B\times C\)</h4><span class="src">slides, “Prove que” 1</span>
 <p>Seja \((a,c)\in A\times C\). Então \(a\in A\) e \(c\in C\). Como \(A\subseteq B\), \(a\in B\). Logo \(a\in B\) e \(c\in C\), isto é, \((a,c)\in B\times C\). \(\blacksquare\)</p></div>
 
-<div class="ex"><h4>Exercício 1.5 – \(A\times(B\cap C)=(A\times B)\cap(A\times C)\)</h4><span class="src">slides, “Prove que” 2</span>
+<div class="ex" id="ex-1-5"><h4>Exercício 1.5 – \(A\times(B\cap C)=(A\times B)\cap(A\times C)\)</h4><span class="src">slides, “Prove que” 2</span>
 <p>Para um par genérico \((a,x)\):</p>
 \[ (a,x)\in A\times(B\cap C)\iff a\in A\ \wedge\ x\in B\ \wedge\ x\in C \]
 \[ \iff (a\in A\wedge x\in B)\ \wedge\ (a\in A\wedge x\in C)\iff (a,x)\in(A\times B)\cap(A\times C)\ \blacksquare \]
 <p class="note">Com \(\cup\) no lugar de \(\cap\) a prova é idêntica, trocando “\(\wedge\)” por “\(\vee\)” na condição sobre \(x\).</p></div>
 
-<div class="ex"><h4>Exercício 1.6 – \(A\times(B-C)=(A\times B)-(A\times C)\)</h4><span class="src">slides, “Prove que” 3</span>
+<div class="ex" id="ex-1-6"><h4>Exercício 1.6 – \(A\times(B-C)=(A\times B)-(A\times C)\)</h4><span class="src">slides, “Prove que” 3</span>
 <p>Note que, para \(a\in A\): \((a,x)\in A\times C\iff x\in C\). Então:</p>
 \[ (a,x)\in A\times(B-C)\iff a\in A\wedge x\in B\wedge x\notin C \]
 \[ \iff (a,x)\in A\times B\ \wedge\ (a,x)\notin A\times C\iff (a,x)\in(A\times B)-(A\times C)\ \blacksquare \]</div>
@@ -152,19 +152,19 @@ th{background:var(--formula)}
 <p>\(\log_a1=0\) e \(\log_aa=1\). Se \(a>1\), \(a^x\) é crescente; se \(0<a<1\), decrescente; sempre \(a^x>0\).</p>
 </div>
 
-<div class="ex"><h4>Exercício 2.1 – Potências</h4><span class="src">lista de Exponenciação e Logaritmos, ex. 1</span>
+<div class="ex" id="ex-2-1"><h4>Exercício 2.1 – Potências</h4><span class="src">lista de Exponenciação e Logaritmos, ex. 1</span>
 <div class="enun">Calcule (a) \(3^{-2}\) (b) \((5^2)^3\) (c) \((1/2)^{-3}\).</div>
 <p>(a) \(3^{-2}=\dfrac1{3^2}=\dfrac19\). &nbsp; (b) \((5^2)^3=5^6=15625\). &nbsp; (c) \((1/2)^{-3}=2^3=8\).</p></div>
 
-<div class="ex"><h4>Exercício 2.2 – Simplificar logaritmos</h4><span class="src">lista, ex. 2</span>
+<div class="ex" id="ex-2-2"><h4>Exercício 2.2 – Simplificar logaritmos</h4><span class="src">lista, ex. 2</span>
 <div class="enun">(a) \(\log_2 16+\log_2 8\) &nbsp; (b) \(\log_5 25-\log_5 5\) &nbsp; (c) \(\log_3 27^{1/3}\)</div>
 <p>(a) \(4+3=7\) (ou \(\log_2(16\cdot8)=\log_2128=7\)). &nbsp; (b) \(2-1=1\). &nbsp; (c) \(\tfrac13\log_327=\tfrac13\cdot3=1\).</p></div>
 
-<div class="ex"><h4>Exercício 2.3 – Equações</h4><span class="src">lista, ex. 3</span>
+<div class="ex" id="ex-2-3"><h4>Exercício 2.3 – Equações</h4><span class="src">lista, ex. 3</span>
 <div class="enun">Resolva (a) \(2^x=32\) (b) \(3^{x+1}=81\) (c) \(\log_2 x=5\).</div>
 <p>(a) \(32=2^5\Rightarrow x=5\). &nbsp; (b) \(81=3^4\Rightarrow x+1=4\Rightarrow x=3\). &nbsp; (c) \(x=2^5=32\).</p></div>
 
-<div class="ex"><h4>Exercício 2.4 – Desafio: \(\log_a b=1/\log_b a\)</h4><span class="src">lista, ex. 4</span>
+<div class="ex" id="ex-2-4"><h4>Exercício 2.4 – Desafio: \(\log_a b=1/\log_b a\)</h4><span class="src">lista, ex. 4</span>
 <p>Pela mudança de base para a base \(b\):</p>
 \[ \log_a b=\frac{\log_b b}{\log_b a}=\frac{1}{\log_b a}\ \blacksquare \]</div>
 
@@ -182,31 +182,31 @@ th{background:var(--formula)}
 <div class="dica"><strong>Truque da geométrica:</strong> multiplique \(S\) por \(r\), subtraia \(S-rS\) e isole \(S\). O mesmo truque calcula \(\sum x q^x\) (ver Cap. 4).</div>
 </div>
 
-<div class="ex"><h4>Exercício 2.5 – Linearidade</h4><span class="src">slides de Somatório, “Calcule” a)</span>
+<div class="ex" id="ex-2-5"><h4>Exercício 2.5 – Linearidade</h4><span class="src">slides de Somatório, “Calcule” a)</span>
 <div class="enun">Calcule \(\displaystyle\sum_{i=1}^{20}(5i+2)\).</div>
 \[ \sum_{i=1}^{20}(5i+2)=5\sum_{i=1}^{20}i+\sum_{i=1}^{20}2=5\cdot\frac{20\cdot21}{2}+20\cdot2=5\cdot210+40=1090 \]
 <div class="resp">1090</div></div>
 
-<div class="ex"><h4>Exercício 2.6 – Soma geométrica finita</h4><span class="src">slides de Somatório</span>
+<div class="ex" id="ex-2-6"><h4>Exercício 2.6 – Soma geométrica finita</h4><span class="src">slides de Somatório</span>
 <div class="enun">Para \(n\) inteiro positivo, determine \(\displaystyle\sum_{k=0}^{n}2^k\).</div>
 <p>É PG com \(a=1\), \(r=2\):</p>
 \[ \sum_{k=0}^{n}2^k=\frac{1\cdot2^{n+1}-1}{2-1}=2^{n+1}-1 \]
 <p>Conferência com \(n=3\): \(1+2+4+8=15=2^4-1\). ✔</p></div>
 
-<div class="ex"><h4>Exercício 2.7 – Somas numéricas com \(e\), \(\ln\) e potências</h4><span class="src">slides de Somatório, “Calcule” 1–10</span>
+<div class="ex" id="ex-2-7"><h4>Exercício 2.7 – Somas numéricas com \(e\), \(\ln\) e potências</h4><span class="src">slides de Somatório, “Calcule” 1–10</span>
 <div class="enun">Calcule (a) \(\sum_{k=1}^4 k\cdot2^k\) &nbsp; (b) \(\sum_{i=1}^3\ln(2i)\) &nbsp; (c) \(\sum_{k=1}^5 k^2\cdot2^{-k}\)</div>
 <p>(a) \(1\cdot2+2\cdot4+3\cdot8+4\cdot16=2+8+24+64=98\).</p>
 <p>(b) Soma de logs = log do produto: \(\ln2+\ln4+\ln6=\ln(2\cdot4\cdot6)=\ln48\).</p>
 <p>(c) \(\dfrac12+\dfrac44+\dfrac98+\dfrac{16}{16}+\dfrac{25}{32}=\dfrac{16+32+36+32+25}{32}=\dfrac{141}{32}\approx4{,}41\).</p></div>
 
-<div class="ex"><h4>Exercício 2.8 – Soma de \(n\) termos consecutivos</h4><span class="src">slides de Sequências e Séries, exercícios 1–4</span>
+<div class="ex" id="ex-2-8"><h4>Exercício 2.8 – Soma de \(n\) termos consecutivos</h4><span class="src">slides de Sequências e Séries, exercícios 1–4</span>
 <div class="enun">Determine (a) \(\sum_{i=1}^{n}i\) (b) a soma dos \(n\) termos \(a,a+1,\dots,b=a+(n-1)\) (c) a soma dos quadrados desses \(n\) termos.</div>
 <p>(a) É PA com \(a_1=1\), \(r=1\): \(S_n=\dfrac{(1+n)n}{2}\).</p>
 <p>(b) PA com primeiro termo \(a\) e último \(b\): \(S=\dfrac{(a+b)\,n}{2}\).</p>
 <p>(c) Use \(\sum i^2\) e subtraia o começo: \(\displaystyle\sum_{i=a}^{b}i^2=\sum_{i=1}^{b}i^2-\sum_{i=1}^{a-1}i^2=\frac{b(b+1)(2b+1)}6-\frac{(a-1)a(2a-1)}6\).</p>
 <p>Conferência com \(a=3,n=4\) (\(b=6\)): \(9+16+25+36=86\) e \(\frac{6\cdot7\cdot13}{6}-\frac{2\cdot3\cdot5}{6}=91-5=86\). ✔</p></div>
 
-<div class="ex"><h4>Exercício 2.9 – Série infinita</h4><span class="src">slides de Sequências e Séries</span>
+<div class="ex" id="ex-2-9"><h4>Exercício 2.9 – Série infinita</h4><span class="src">slides de Sequências e Séries</span>
 <div class="enun">Calcule \(1+\tfrac12+\tfrac14+\tfrac18+\cdots\)</div>
 <p>PG infinita com \(a=1\), \(r=\tfrac12\) (\(|r|<1\), converge):</p>
 \[ S=\frac{a}{1-r}=\frac{1}{1-\frac12}=2 \]</div>
@@ -219,26 +219,26 @@ th{background:var(--formula)}
 <div class="dica"><strong>Regra de ouro:</strong> o produto de potências de mesma base vira a base elevada à <em>soma</em> dos expoentes. O log transforma produtório em somatório (base da verossimilhança).</div>
 </div>
 
-<div class="ex"><h4>Exercício 2.10 – Produtórios numéricos</h4><span class="src">slides de Produtório, exemplos 1–2 e exercícios</span>
+<div class="ex" id="ex-2-10"><h4>Exercício 2.10 – Produtórios numéricos</h4><span class="src">slides de Produtório, exemplos 1–2 e exercícios</span>
 <div class="enun">Calcule (a) \(\prod_{i=1}^{6}3i\) (b) \(\prod_{j=1}^{4}(5j-3)\) (c) \(\prod_{k=1}^{5}10^k\).</div>
 <p>(a) \(3^6\cdot6!=729\cdot720=524880\) (ou \(3\cdot6\cdot9\cdot12\cdot15\cdot18\)).</p>
 <p>(b) \(2\cdot7\cdot12\cdot17=2856\).</p>
 <p>(c) Bases iguais, soma dos expoentes: \(10^{1+2+3+4+5}=10^{15}\).</p></div>
 
-<div class="ex"><h4>Exercício 2.11 – Produtório de exponenciais</h4><span class="src">slides de Produtório, ex. 3; lista de Exponenciação, ex. 5, 7</span>
+<div class="ex" id="ex-2-11"><h4>Exercício 2.11 – Produtório de exponenciais</h4><span class="src">slides de Produtório, ex. 3; lista de Exponenciação, ex. 5, 7</span>
 <div class="enun">Calcule/simplifique (a) \(\prod_{k=1}^4e^k\) (b) \(\prod_{k=1}^{n}e^{2k}\) (c) \(\prod_{k=1}^4e^{3k+1}\) (d) \(\prod_{k=1}^{n}a^{k^2}\).</div>
 <p>(a) \(e^{1+2+3+4}=e^{10}\).</p>
 <p>(b) \(e^{2\sum k}=e^{2\cdot n(n+1)/2}=e^{n(n+1)}\).</p>
 <p>(c) \(\sum_{k=1}^4(3k+1)=3\cdot10+4=34\Rightarrow e^{34}\).</p>
 <p>(d) \(a^{\sum k^2}=a^{\,n(n+1)(2n+1)/6}\).</p></div>
 
-<div class="ex"><h4>Exercício 2.12 – \(\prod e^{\ln k}\) e \(\prod\ln(e^k)\)</h4><span class="src">slides de Produtório, ex. 4 e 6; prova do ano anterior</span>
+<div class="ex" id="ex-2-12"><h4>Exercício 2.12 – \(\prod e^{\ln k}\) e \(\prod\ln(e^k)\)</h4><span class="src">slides de Produtório, ex. 4 e 6; prova do ano anterior</span>
 <div class="enun">Simplifique (a) \(\prod_{k=1}^{n}e^{\ln k}\) (b) \(\prod_{k=1}^{n}\ln(e^k)\).</div>
 <p>(a) \(e^{\ln k}=k\) (exp e log são inversas), então o produtório é \(\prod k=n!\).</p>
 <p>(b) \(\ln(e^k)=k\ln e=k\), também \(\prod k=n!\).</p>
 <div class="resp">Ambos valem \(n!\).</div></div>
 
-<div class="ex"><h4>Exercício 2.13 – Produtório telescópico</h4><span class="src">slides de Produtório, ex. 5</span>
+<div class="ex" id="ex-2-13"><h4>Exercício 2.13 – Produtório telescópico</h4><span class="src">slides de Produtório, ex. 5</span>
 <div class="enun">Simplifique \(\displaystyle\prod_{k=1}^{n}e^{\ln(k+1)-\ln(k)}\).</div>
 <p>Junte os expoentes numa soma telescópica:</p>
 \[ \sum_{k=1}^{n}[\ln(k+1)-\ln k]=\ln(n+1)-\ln1=\ln(n+1) \]
@@ -262,28 +262,28 @@ th{background:var(--formula)}
 <div class="dica"><strong>Teste rápido:</strong> trocar a ordem gera outra resposta? Sim → arranjo/permutação. Não → combinação. Para “pelo menos um”, use complementar: total − nenhum.</div>
 </div>
 
-<div class="ex"><h4>Exercício 3.1 – Arranjo com repetição (PFC)</h4><span class="src">lista de Análise Combinatória, ex. 1, 2, 3, 5a</span>
+<div class="ex" id="ex-3-1"><h4>Exercício 3.1 – Arranjo com repetição (PFC)</h4><span class="src">lista de Análise Combinatória, ex. 1, 2, 3, 5a</span>
 <div class="enun">(a) De quantas formas se respondem 12 perguntas de sim/não? (b) Quantos telefones de 7 dígitos? (c) Trajetórias com 4 passos, cada um N ou L? (d) 5 cartas com reposição de um baralho de 52?</div>
 <p>Em todos há escolhas independentes com o mesmo número de opções: \(m^r\).</p>
 <p>(a) \(2^{12}=4096\). (b) \(10^7=10\,000\,000\). (c) \(2^4=16\). (d) \(52^5\).</p></div>
 
-<div class="ex"><h4>Exercício 3.2 – Arranjo simples</h4><span class="src">lista, ex. 5b, 6</span>
+<div class="ex" id="ex-3-2"><h4>Exercício 3.2 – Arranjo simples</h4><span class="src">lista, ex. 5b, 6</span>
 <div class="enun">(a) 5 cartas sem reposição, em sequência, de 52. (b) Pintar uma bandeira de 5 listras com 8 cores, cada listra de uma cor (cores diferentes).</div>
 <p>Não repete e a ordem importa: \(A_{m,r}=\dfrac{m!}{(m-r)!}\).</p>
 <p>(a) \(A_{52,5}=\dfrac{52!}{47!}=52\cdot51\cdot50\cdot49\cdot48\).</p>
 <p>(b) \(A_{8,5}=8\cdot7\cdot6\cdot5\cdot4=6720\).</p></div>
 
-<div class="ex"><h4>Exercício 3.3 – Número de divisores</h4><span class="src">lista, ex. 4</span>
+<div class="ex" id="ex-3-3"><h4>Exercício 3.3 – Número de divisores</h4><span class="src">lista, ex. 4</span>
 <div class="enun">Quantos divisores positivos tem \(3888=2^4\cdot3^5\)?</div>
 <p>Todo divisor tem a forma \(2^a3^b\) com \(0\le a\le4\) e \(0\le b\le5\). Pelo PFC: \((4+1)(5+1)=30\).</p>
 <div class="resp">30</div></div>
 
-<div class="ex"><h4>Exercício 3.4 – Números pares de algarismos distintos</h4><span class="src">lista, ex. 8</span>
+<div class="ex" id="ex-3-4"><h4>Exercício 3.4 – Números pares de algarismos distintos</h4><span class="src">lista, ex. 8</span>
 <div class="enun">Quantos pares de 3 algarismos distintos com {1,3,6,7,8,9}?</div>
 <p>Comece pela restrição (último algarismo par: 6 ou 8): 2 opções. As duas primeiras posições usam os 5 restantes sem repetir: \(5\cdot4\).</p>
 \[ 2\cdot5\cdot4=40 \]</div>
 
-<div class="ex"><h4>Exercício 3.5 – Posição na ordem crescente</h4><span class="src">lista, ex. 9</span>
+<div class="ex" id="ex-3-5"><h4>Exercício 3.5 – Posição na ordem crescente</h4><span class="src">lista, ex. 9</span>
 <div class="enun">Com os algarismos 1,2,4,6,8, em ordem crescente, que lugar ocupa 68412?</div>
 <ul>
 <li>Começam com 1, 2 ou 4: \(3\cdot4!=72\).</li>
@@ -292,54 +292,54 @@ th{background:var(--formula)}
 </ul>
 <div class="resp">\(90+5=95^\circ\) lugar.</div></div>
 
-<div class="ex"><h4>Exercício 3.6 – Anagramas de TEORIA</h4><span class="src">lista, ex. 10</span>
+<div class="ex" id="ex-3-6"><h4>Exercício 3.6 – Anagramas de TEORIA</h4><span class="src">lista, ex. 10</span>
 <div class="enun">Letras todas distintas (T,E,O,R,I,A; vogais E,O,I,A). Quantos anagramas: (a) no total (b) começam por T (c) começam por T e terminam em A (d) começam por vogal (e) vogais juntas?</div>
 <p>(a) \(6!=720\). (b) T fixo: \(5!=120\). (c) T e A fixos: \(4!=24\).</p>
 <p>(d) 4 vogais para a 1ª posição, o resto livre: \(4\cdot5!=480\).</p>
 <p>(e) Trate as 4 vogais como um bloco: bloco + T + R = 3 objetos (\(3!\)), e as vogais se permutam dentro do bloco (\(4!\)): \(3!\cdot4!=144\).</p></div>
 
-<div class="ex"><h4>Exercício 3.7 – Pessoas sempre juntas</h4><span class="src">lista, ex. 11</span>
+<div class="ex" id="ex-3-7"><h4>Exercício 3.7 – Pessoas sempre juntas</h4><span class="src">lista, ex. 11</span>
 <div class="enun">10 pessoas em fila, Antônio e Beatriz sempre juntos.</div>
 <p>Cole os dois num bloco: 9 objetos em fila (\(9!\)); dentro do bloco, 2 ordens (AB ou BA).</p>
 <div class="resp">\(2\cdot9!\)</div></div>
 
-<div class="ex"><h4>Exercício 3.8 – Combinação simples</h4><span class="src">lista, ex. 13, 15; slides</span>
+<div class="ex" id="ex-3-8"><h4>Exercício 3.8 – Combinação simples</h4><span class="src">lista, ex. 13, 15; slides</span>
 <div class="enun">(a) Escolher 10 de 15 questões. (b) Comissões de 5 pessoas com 3 homens e 2 mulheres, de 10 homens e 10 mulheres. (c) Comitês de 3 de um grupo de 20.</div>
 <p>(a) \(C_{15,10}=C_{15,5}=\dfrac{15\cdot14\cdot13\cdot12\cdot11}{5!}=3003\).</p>
 <p>(b) Escolhas independentes → multiplica: \(C_{10,3}\cdot C_{10,2}=120\cdot45=5400\).</p>
 <p>(c) \(C_{20,3}=\dfrac{20\cdot19\cdot18}{6}=1140\).</p></div>
 
-<div class="ex"><h4>Exercício 3.9 – “Pelo menos um” (complementar)</h4><span class="src">lista, ex. 14</span>
+<div class="ex" id="ex-3-9"><h4>Exercício 3.9 – “Pelo menos um” (complementar)</h4><span class="src">lista, ex. 14</span>
 <div class="enun">De quantas formas escolher 4 cartas de 52, sem ordem, com pelo menos um rei?</div>
 <p>Total menos o caso sem nenhum rei (as 48 cartas que não são rei):</p>
 \[ C_{52,4}-C_{48,4}=270\,725-194\,580=76\,145 \]</div>
 
-<div class="ex"><h4>Exercício 3.10 – Duas pessoas em 10 cadeiras</h4><span class="src">lista, ex. 7 (também na prova)</span>
+<div class="ex" id="ex-3-10"><h4>Exercício 3.10 – Duas pessoas em 10 cadeiras</h4><span class="src">lista, ex. 7 (também na prova)</span>
 <div class="enun">Duas pessoas, 10 cadeiras numeradas, ao menos uma cadeira entre elas.</div>
 <p>Escolher 2 cadeiras: \(C_{10,2}=45\). Tirar os 9 pares vizinhos: 36. Pessoas distintas: \(\times P_2=2\).</p>
 <div class="resp">\(36\cdot2=72\) (ou \(A_{10,2}-9\cdot2=90-18=72\)).</div></div>
 
-<div class="ex"><h4>Exercício 3.11 – Diagonais de um polígono</h4><span class="src">lista, ex. 16</span>
+<div class="ex" id="ex-3-11"><h4>Exercício 3.11 – Diagonais de um polígono</h4><span class="src">lista, ex. 16</span>
 <div class="enun">Número de diagonais de um polígono regular de \(n\) lados.</div>
 <p>Segmentos entre 2 dos \(n\) vértices: \(C_{n,2}\). Descontando os \(n\) lados:</p>
 \[ C_{n,2}-n=\frac{n(n-1)}2-n=\frac{n(n-3)}2 \]</div>
 
-<div class="ex"><h4>Exercício 3.12 – Triângulos com pontos colineares</h4><span class="src">slides + prova do ano anterior</span>
+<div class="ex" id="ex-3-12"><h4>Exercício 3.12 – Triângulos com pontos colineares</h4><span class="src">slides + prova do ano anterior</span>
 <div class="enun">12 pontos no plano, 5 e somente 5 alinhados. Quantos triângulos?</div>
 <p>Todas as ternas menos as colineares:</p>
 \[ C_{12,3}-C_{5,3}=220-10=210 \]
 <p class="note">Variante dos slides: 5 pontos numa reta e 8 numa paralela → \(5\cdot C_{8,2}+C_{5,2}\cdot8=140+80=220\).</p></div>
 
-<div class="ex"><h4>Exercício 3.13 – Trajetórias em malha</h4><span class="src">lista, ex. 18</span>
+<div class="ex" id="ex-3-13"><h4>Exercício 3.13 – Trajetórias em malha</h4><span class="src">lista, ex. 18</span>
 <div class="enun">Caminhos de (0,0) a P(7,5) com passos N ou L.</div>
 <p>Cada caminho tem 7 passos L e 5 passos N (12 passos). Basta escolher em quais 5 dos 12 passos vão os N:</p>
 \[ C_{12,5}=\frac{12!}{5!\,7!}=792 \]</div>
 
-<div class="ex"><h4>Exercício 3.14 – Dividir em dois grupos</h4><span class="src">lista, ex. 19</span>
+<div class="ex" id="ex-3-14"><h4>Exercício 3.14 – Dividir em dois grupos</h4><span class="src">lista, ex. 19</span>
 <div class="enun">10 viajantes dormem em 2 quartos de 5 lugares.</div>
 <p>Escolhe-se quem fica no 1º quarto; o resto vai ao 2º: \(C_{10,5}=252\).</p></div>
 
-<div class="ex"><h4>Exercício 3.15 – Sem dois 1 juntos</h4><span class="src">lista, ex. 17</span>
+<div class="ex" id="ex-3-15"><h4>Exercício 3.15 – Sem dois 1 juntos</h4><span class="src">lista, ex. 17</span>
 <div class="enun">Sequências de nove 0 e seis 1 sem dois 1 adjacentes.</div>
 <p>Coloque os nove 0 em fila: criam-se 10 “espaços” (antes, entre e depois deles). Escolha 6 espaços diferentes para um 1 cada:</p>
 \[ C_{10,6}=210 \]</div>
@@ -355,24 +355,24 @@ th{background:var(--formula)}
 </ul>
 </div>
 
-<div class="ex"><h4>Exercício 3.16 – Mesa circular</h4><span class="src">lista, ex. 12; slides</span>
+<div class="ex" id="ex-3-16"><h4>Exercício 3.16 – Mesa circular</h4><span class="src">lista, ex. 12; slides</span>
 <div class="enun">(a) 4 pessoas em mesa circular. (b) Roda de ciranda com 7 crianças, duas determinadas <em>não</em> podem ficar juntas.</div>
 <p>(a) \((4-1)!=6\).</p>
 <p>(b) Total: \((7-1)!=720\). Juntas: bloco + 5 crianças = 6 objetos em roda → \(5!\), vezes 2 (AB ou BA) = 240. Logo \(720-240=480\).</p></div>
 
-<div class="ex"><h4>Exercício 3.17 – Anagramas com letras repetidas</h4><span class="src">slides, exemplos</span>
+<div class="ex" id="ex-3-17"><h4>Exercício 3.17 – Anagramas com letras repetidas</h4><span class="src">slides, exemplos</span>
 <div class="enun">(a) Anagramas de PEPPER. (b) Anagramas de URUGUAI que começam por vogal.</div>
 <p>(a) P×3, E×2, R×1: \(\dfrac{6!}{3!\,2!\,1!}=60\).</p>
 <p>(b) URUGUAI tem 7 letras, com 3 U. Começando por U, sobram 6 letras com 2 U: \(\dfrac{6!}{2!}=360\). Começando por A ou I (2 opções) sobram 6 letras com 3 U: \(2\cdot\dfrac{6!}{3!}=240\). Total \(360+240=600\).</p></div>
 
-<div class="ex"><h4>Exercício 3.18 – Soluções inteiras (bolas e traços)</h4><span class="src">slides, Combinações completas</span>
+<div class="ex" id="ex-3-18"><h4>Exercício 3.18 – Soluções inteiras (bolas e traços)</h4><span class="src">slides, Combinações completas</span>
 <div class="enun">(a) Soluções inteiras \(\ge0\) de \(x+y+z=5\). (b) Idem de \(x+y+z\le5\). (c) Soluções de \(x+y+z=20\) com \(x,y,z\ge2\). (d) 4 sorvetes em loja de 7 sabores (pode repetir).</div>
 <p>(a) 5 bolas e 2 traços: \(\binom{7}{5}=21\).</p>
 <p>(b) Some os casos \(=5,4,3,2,1,0\): \(21+15+10+6+3+1=56\). (Atalho: inclua uma folga \(w\ge0\) → 4 variáveis somando 5: \(\binom{8}{5}=56\).)</p>
 <p>(c) Faça \(x=2+a\), etc.: \(a+b+c=14\) → \(\binom{16}{14}=120\).</p>
 <p>(d) \(x_1+\dots+x_7=4\) → \(\binom{10}{4}=210\).</p></div>
 
-<div class="ex"><h4>Exercício 3.19 – Bolas indistinguíveis em urnas</h4><span class="src">lista, ex. 20</span>
+<div class="ex" id="ex-3-19"><h4>Exercício 3.19 – Bolas indistinguíveis em urnas</h4><span class="src">lista, ex. 20</span>
 <div class="enun">5 bolas indistinguíveis em 2 urnas (uma pode ficar vazia).</div>
 <p>É \(x_A+x_B=5\): \(\binom{5+2-1}{5}=\binom65=6\) (as urnas recebem 0,1,2,3,4 ou 5 bolas na A).</p></div>
 
@@ -386,21 +386,21 @@ th{background:var(--formula)}
 <div class="dica">Em problemas de “quantos retirar <em>com certeza</em>”, pense no <strong>pior caso</strong> e some 1.</div>
 </div>
 
-<div class="ex"><h4>Exercício 3.20 – Divisíveis por 3 ou 7</h4><span class="src">slides, inclusão-exclusão</span>
+<div class="ex" id="ex-3-20"><h4>Exercício 3.20 – Divisíveis por 3 ou 7</h4><span class="src">slides, inclusão-exclusão</span>
 <div class="enun">Quantos inteiros de 1 a 1000 são divisíveis por 3 ou por 7?</div>
 <p>\(|A|=\lfloor1000/3\rfloor=333\), \(|B|=\lfloor1000/7\rfloor=142\), \(|A\cap B|=\lfloor1000/21\rfloor=47\).</p>
 \[ 333+142-47=428 \]</div>
 
-<div class="ex"><h4>Exercício 3.21 – Meses de aniversário</h4><span class="src">slides, casa dos pombos</span>
+<div class="ex" id="ex-3-21"><h4>Exercício 3.21 – Meses de aniversário</h4><span class="src">slides, casa dos pombos</span>
 <div class="enun">Numa festa com 37 crianças, mostre que pelo menos 4 nasceram no mesmo mês.</div>
 <p>São 12 gavetas (meses). Se cada mês tivesse no máximo 3 crianças, haveria no máximo \(12\cdot3=36<37\). Como \(37=12\cdot3+1\), algum mês tem \(\ge4\). \(\blacksquare\)</p></div>
 
-<div class="ex"><h4>Exercício 3.22 – Bolas na urna</h4><span class="src">slides, casa dos pombos</span>
+<div class="ex" id="ex-3-22"><h4>Exercício 3.22 – Bolas na urna</h4><span class="src">slides, casa dos pombos</span>
 <div class="enun">Urna com 5 pretas, 4 vermelhas, 6 amarelas, 7 verdes e 9 azuis. Menor número de retiradas para ter certeza de 4 bolas da mesma cor?</div>
 <p>Pior caso: sai 3 de cada uma das 5 cores (todas têm ao menos 3): \(5\cdot3=15\) bolas sem completar 4 de nenhuma. A próxima (16ª) completa 4 de alguma cor.</p>
 <div class="resp">16 bolas.</div></div>
 
-<div class="ex"><h4>Exercício 3.23 – Meias (prova do ano anterior)</h4>
+<div class="ex" id="ex-3-23"><h4>Exercício 3.23 – Meias (prova do ano anterior)</h4>
 <div class="enun">Há meias pretas e brancas na gaveta. Quantas retirar para ter certeza de um par de mesma cor?</div>
 <p>Duas cores = 2 gavetas. Com \(2+1=3\) meias, alguma cor se repete. Duas meias não bastam (pode sair uma de cada cor).</p>
 <div class="resp">3 meias.</div></div>
@@ -413,20 +413,20 @@ th{background:var(--formula)}
 <p>Há \(n+1\) termos, com coeficientes da \(n\)-ésima linha do triângulo de Pascal. É a base da distribuição Binomial.</p>
 </div>
 
-<div class="ex"><h4>Exercício 3.24 – Expandir \((x+y)^3\)</h4><span class="src">slides, exemplo 4</span>
+<div class="ex" id="ex-3-24"><h4>Exercício 3.24 – Expandir \((x+y)^3\)</h4><span class="src">slides, exemplo 4</span>
 <p>Linha 3 do triângulo: 1, 3, 3, 1.</p>
 \[ (x+y)^3=x^3+3x^2y+3xy^2+y^3 \]</div>
 
-<div class="ex"><h4>Exercício 3.25 – Soma dos coeficientes: \(\sum\binom nk=2^n\)</h4>
+<div class="ex" id="ex-3-25"><h4>Exercício 3.25 – Soma dos coeficientes: \(\sum\binom nk=2^n\)</h4>
 <p>No binômio, faça \(a=x=1\):</p>
 \[ 2^n=(1+1)^n=\sum_{k=0}^{n}\binom nk 1^k1^{n-k}=\sum_{k=0}^{n}\binom nk\ \blacksquare \]</div>
 
-<div class="ex"><h4>Exercício 3.26 – Cinco lançamentos de moeda</h4><span class="src">slides, Binômio de Newton</span>
+<div class="ex" id="ex-3-26"><h4>Exercício 3.26 – Cinco lançamentos de moeda</h4><span class="src">slides, Binômio de Newton</span>
 <div class="enun">Uma moeda é lançada 5 vezes. Qual a chance de 2 caras e 3 coroas?</div>
 <p>Cada sequência tem probabilidade \((1/2)^5\). O número de sequências com 2 caras é \(\binom52=10\) (posições das caras).</p>
 \[ P=\binom52\Bigl(\tfrac12\Bigr)^5=\frac{10}{32}=\frac5{16} \]</div>
 
-<div class="ex"><h4>Exercício 3.27 – Classificação em uma turma</h4><span class="src">slides, Exemplos 1</span>
+<div class="ex" id="ex-3-27"><h4>Exercício 3.27 – Classificação em uma turma</h4><span class="src">slides, Exemplos 1</span>
 <div class="enun">Turma com 6 homens e 4 mulheres, notas todas diferentes. (a) Quantas classificações possíveis? (b) E se homens são classificados só entre si e mulheres só entre si?</div>
 <p>(a) \(10!=3\,628\,800\). &nbsp; (b) \(6!\cdot4!=720\cdot24=17\,280\).</p></div>
 
@@ -445,7 +445,7 @@ th{background:var(--formula)}
 </div>
 
 <h3 id="c4a">4.1 Bernoulli</h3>
-<div class="ex"><h4>Exercício 4.1 – Bernoulli(p)</h4>
+<div class="ex" id="ex-4-1"><h4>Exercício 4.1 – Bernoulli(p)</h4>
 <div class="enun">\(f(x)=p^x(1-p)^{1-x}\), \(x\in\{0,1\}\). Mostre que \(f\) é pmf e calcule \(E(X)\) e \(\mathrm{Var}(X)\).</div>
 <p><strong>Validade:</strong> \(f(0)+f(1)=(1-p)+p=1\).</p>
 <p><strong>Esperança:</strong> \(E(X)=0\cdot(1-p)+1\cdot p=p\).</p>
@@ -453,7 +453,7 @@ th{background:var(--formula)}
 \[ \mathrm{Var}(X)=p-p^2=p(1-p)\ \blacksquare \]</div>
 
 <h3 id="c4b">4.2 Binomial</h3>
-<div class="ex"><h4>Exercício 4.2 – Binomial(n,p): validade, E(X) e Var(X)</h4><span class="src">planejamento da prova; usa binômio de Newton</span>
+<div class="ex" id="ex-4-2"><h4>Exercício 4.2 – Binomial(n,p): validade, E(X) e Var(X)</h4><span class="src">planejamento da prova; usa binômio de Newton</span>
 <div class="enun">\(f(x)=\dbinom nx p^x(1-p)^{n-x}\), \(x=0,\dots,n\). Mostre que \(\sum f=1\), \(E(X)=np\), \(\mathrm{Var}(X)=np(1-p)\).</div>
 <p>Notação: \(q=1-p\).</p>
 <p><strong>(i) Validade</strong> — binômio de Newton:</p>
@@ -468,7 +468,7 @@ th{background:var(--formula)}
 <p class="note">Conferência com \(n=1\): Bernoulli, \(E=p\), \(\mathrm{Var}=p(1-p)\). ✔</p></div>
 
 <h3 id="c4c">4.3 Geométrica</h3>
-<div class="ex"><h4>Exercício 4.3 – Geométrica: validade, E(X) e Var(X)</h4><span class="src">prova do ano anterior (E(X)); Var(X) é o próximo passo natural</span>
+<div class="ex" id="ex-4-3"><h4>Exercício 4.3 – Geométrica: validade, E(X) e Var(X)</h4><span class="src">prova do ano anterior (E(X)); Var(X) é o próximo passo natural</span>
 <div class="enun">\(f(x)=p(1-p)^x\), \(x=0,1,2,\dots\) Mostre que \(\sum f=1\), \(E(X)=\frac{1-p}p\) e \(\mathrm{Var}(X)=\frac{1-p}{p^2}\).</div>
 <p>Notação: \(q=1-p\), com \(0\le q<1\). Série geométrica: \(\sum_{x=0}^{\infty}q^x=\dfrac1{1-q}=\dfrac1p\).</p>
 <p><strong>(i) Validade:</strong> \(\sum p\,q^x=p\cdot\frac1p=1\).</p>
@@ -480,7 +480,7 @@ th{background:var(--formula)}
 \[ \mathrm{Var}(X)=\frac{2q^2}{p^2}+\frac qp-\frac{q^2}{p^2}=\frac{q^2+qp}{p^2}=\frac{q(q+p)}{p^2}=\frac{1-p}{p^2}\ \blacksquare \]</div>
 
 <h3 id="c4d">4.4 Poisson</h3>
-<div class="ex"><h4>Exercício 4.4 – Poisson(λ): validade, E(X) e Var(X)</h4><span class="src">prova do ano anterior (validade); usa \(\sum a^k/k!=e^a\)</span>
+<div class="ex" id="ex-4-4"><h4>Exercício 4.4 – Poisson(λ): validade, E(X) e Var(X)</h4><span class="src">prova do ano anterior (validade); usa \(\sum a^k/k!=e^a\)</span>
 <div class="enun">\(f(x)=\dfrac{e^{-\lambda}\lambda^x}{x!}\), \(x=0,1,2,\dots\), \(\lambda>0\). Mostre que \(\sum f=1\), \(E(X)=\lambda\) e \(\mathrm{Var}(X)=\lambda\).</div>
 <p><strong>(i) Validade:</strong> \(e^{-\lambda}\) sai da soma e a série exponencial entra:</p>
 \[ \sum_{x=0}^{\infty}\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\sum_{x=0}^{\infty}\frac{\lambda^x}{x!}=e^{-\lambda}e^{\lambda}=e^0=1 \]
@@ -491,7 +491,7 @@ th{background:var(--formula)}
 <p><strong>(iv) Variância:</strong></p>
 \[ \mathrm{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda\ \blacksquare \]</div>
 
-<div class="ex"><h4>Exercício 4.5 – Esperança com somatório e propriedades (aquecimento)</h4>
+<div class="ex" id="ex-4-5"><h4>Exercício 4.5 – Esperança com somatório e propriedades (aquecimento)</h4>
 <div class="enun">Se \(P(X=x)=\frac1n\) para \(x=1,\dots,n\) (uniforme discreta), calcule \(E(X)\) e \(\mathrm{Var}(X)\).</div>
 <p>Use as somas notáveis do Cap. 2:</p>
 \[ E(X)=\frac1n\sum x=\frac1n\cdot\frac{n(n+1)}2=\frac{n+1}2 \]
@@ -506,7 +506,7 @@ th{background:var(--formula)}
 <p>Probabilidade: \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\); \(P(A^C)=1-P(A)\); \(P(A|B)=\frac{P(A\cap B)}{P(B)}\); independência: \(P(A\cap B)=P(A)P(B)\).</p>
 </div>
 
-<div class="ex"><h4>Exercício 5.1 – Descrever eventos com A, B, C</h4><span class="src">lista de Teoria de Conjuntos, ex. 19</span>
+<div class="ex" id="ex-5-1"><h4>Exercício 5.1 – Descrever eventos com A, B, C</h4><span class="src">lista de Teoria de Conjuntos, ex. 19</span>
 <table>
 <tr><th>Evento</th><th>Expressão</th></tr>
 <tr><td>somente A ocorre</td><td>\(A\cap B^C\cap C^C\)</td></tr>
@@ -520,15 +520,15 @@ th{background:var(--formula)}
 <tr><td>não mais que dois ocorrem</td><td>\((A\cap B\cap C)^C=A^C\cup B^C\cup C^C\)</td></tr>
 </table></div>
 
-<div class="ex"><h4>Exercício 5.2 – Simplificação com De Morgan</h4><span class="src">lista, ex. 2</span>
+<div class="ex" id="ex-5-2"><h4>Exercício 5.2 – Simplificação com De Morgan</h4><span class="src">lista, ex. 2</span>
 <div class="enun">Mostre que \(A\cap(B\cup A^C)^C=A\cap B^C\).</div>
 <p>De Morgan: \((B\cup A^C)^C=B^C\cap A\). Então \(A\cap B^C\cap A=A\cap B^C\) (idempotência). \(\blacksquare\)</p></div>
 
-<div class="ex"><h4>Exercício 5.3 – Independência e complementar</h4><span class="src">prova do ano anterior</span>
+<div class="ex" id="ex-5-3"><h4>Exercício 5.3 – Independência e complementar</h4><span class="src">prova do ano anterior</span>
 <div class="enun">Se \(A\) e \(B\) são independentes, mostre que \(A\) e \(B^C\) também são.</div>
 <p>Como \(A=(A\cap B)\cup(A\cap B^C)\) (disjuntos): \(P(A\cap B^C)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)[1-P(B)]=P(A)P(B^C)\). \(\blacksquare\)</p></div>
 
-<div class="ex"><h4>Exercício 5.4 – Probabilidade total e Bayes</h4><span class="src">prova do ano anterior (restaurante)</span>
+<div class="ex" id="ex-5-4"><h4>Exercício 5.4 – Probabilidade total e Bayes</h4><span class="src">prova do ano anterior (restaurante)</span>
 <div class="enun">75% dos clientes são homens (H); 20% deles preferem salada (S); 30% das mulheres (M) preferem carne. Calcule \(P(S)\) e \(P(M|S)\).</div>
 \[ P(S)=P(S|H)P(H)+P(S|M)P(M)=0{,}20\cdot0{,}75+0{,}70\cdot0{,}25=0{,}325 \]
 \[ P(M|S)=\frac{P(S|M)P(M)}{P(S)}=\frac{0{,}175}{0{,}325}=\frac7{13}\approx0{,}538 \]
